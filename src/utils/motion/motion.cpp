@@ -133,11 +133,13 @@ bool Motion::isMoving()
 
 bool Motion::isYawMoving()
 {
+    std::lock_guard<std::mutex> lock(_mutex);
     return _yaw_servo->isMoving();
 }
 
 bool Motion::isPitchMoving()
 {
+    std::lock_guard<std::mutex> lock(_mutex);
     return _pitch_servo->isMoving();
 }
 
